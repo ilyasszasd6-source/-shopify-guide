@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B7A5A">
+<title>دليل Shopify بـ 100$</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Layout: one narrow column; sticky tab rail switches six panels; budget and profit are live calculators; checklists persist per viewer */
+:root{
+  --bg:#F2F6F3; --surface:#FFFFFF; --fg:#13211B; --muted:#586B62; --line:#D8E2DC;
+  --accent:#0B7A5A; --accent-ink:#FFFFFF; --accent-soft:#DCF1E7;
+  --money:#9A5B00; --money-soft:#FBEACB;
+  --warn:#B3261E; --warn-soft:#F9DFDC;
+  --display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1411; --surface:#151F1A; --fg:#E6EFEA; --muted:#9BB0A6; --line:#27352E;
+    --accent:#3FC79B; --accent-ink:#05241A; --accent-soft:#12342A;
+    --money:#F0B14A; --money-soft:#33260E;
+    --warn:#FF8F85; --warn-soft:#3A1715; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1411; --surface:#151F1A; --fg:#E6EFEA; --muted:#9BB0A6; --line:#27352E;
+  --accent:#3FC79B; --accent-ink:#05241A; --accent-soft:#12342A;
+  --money:#F0B14A; --money-soft:#33260E;
+  --warn:#FF8F85; --warn-soft:#3A1715; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--body); font-size:16px; line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 56px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin-inline:auto}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.hero{padding-block:22px 14px}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,7vw,36px);line-height:1.3;margin:0 0 6px;text-wrap:balance}
+.hero p{margin:0;color:var(--muted)}
+.meter{margin-top:16px}
+.meter .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.track{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.track>i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+
+.tabs{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);
+  display:flex;gap:8px;overflow-x:auto;padding-block:10px;border-bottom:1px solid var(--line);scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none;display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  padding:7px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer;
+}
+.tab[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cnt{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums;direction:ltr}
+
+.panel{padding-block:22px 0}
+.panel h2{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.4;margin:0 0 6px;text-wrap:balance}
+.panel h3{font-family:var(--display);font-weight:700;font-size:18px;margin:26px 0 8px}
+.lead{color:var(--muted);margin:0 0 14px}
+p{margin:0 0 12px}
+ul.plain{margin:0;padding-inline-start:20px}
+ul.plain li{margin-bottom:8px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-block:14px}
+.note,.warn,.money{border-radius:8px;padding:12px 14px;margin-block:14px;font-size:15px}
+.note{background:var(--accent-soft)}
+.warn{background:var(--warn-soft)}
+.money{background:var(--money-soft)}
+.note b,.warn b,.money b{display:block;margin-bottom:2px}
+
+.steps,.checks{list-style:none;margin:0;padding:0}
+.steps{counter-reset:step}
+.steps li,.checks li{border-bottom:1px solid var(--line)}
+.steps li:first-child,.checks li:first-child{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px 0;cursor:pointer}
+.item .t{font-weight:600;display:block}
+.steps .item .t::before{counter-increment:step;content:counter(step) ". ";color:var(--accent);font-variant-numeric:tabular-nums}
+.item .d{display:block;color:var(--muted);font-size:15px}
+.item:has(.chk:checked) .t{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+input.chk{
+  appearance:none;-webkit-appearance:none;margin:3px 0 0;width:22px;height:22px;border:2px solid var(--muted);border-radius:6px;
+  background:var(--surface);display:grid;place-content:center;cursor:pointer;
+}
+input.chk:checked{background:var(--accent);border-color:var(--accent)}
+input.chk:checked::after{content:"";width:6px;height:11px;border:solid var(--accent-ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+
+input[type=number]{
+  font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;
+  padding:8px 10px;width:100%;min-width:0;direction:ltr;text-align:left;font-variant-numeric:tabular-nums;
+}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.brow small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.btot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:14px;font-weight:600}
+.num{font-family:var(--display);font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}
+.over .num{color:var(--warn)}
+.over .track>i{background:var(--warn)}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.fields label{display:block;font-size:14px;color:var(--muted)}
+.fields label span{display:block;margin-bottom:4px;min-height:1.5em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.tile small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.tile .num{font-size:24px}
+.neg .num{color:var(--warn)}
+
+dl{margin:0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:0;color:var(--muted)}
+dt bdi{color:var(--accent)}
+
+.go{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.go button{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;
+  font:inherit;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;
+}
+.go button:hover{border-color:var(--accent)}
+.go small{color:var(--muted)}
+
+pre.msg{
+  white-space:pre-wrap;word-break:break-word;margin:0 0 10px;background:var(--bg);border:1px solid var(--line);
+  border-radius:8px;padding:12px;font:inherit;font-size:15px;line-height:1.8;user-select:all;
+}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.links a{display:block;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--fg)}
+.links a small{display:block;color:var(--muted);direction:ltr;text-align:start}
+.links a:hover{border-color:var(--accent)}
+.foot{margin-top:32px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){.track>i{transition:none}}
+
+body{margin:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+
+<div class="wrap" dir="rtl" lang="ar">
+  <header class="hero" id="hero">
+    <h1>متجر Shopify بـ 100$</h1>
+    <p>من الصفر حتى أول طلب، بلا إعلانات مدفوعة. كل خطوة بالدارجة وكتتسجل فين وصلتي.</p>
+    <div class="meter">
+      <div class="row"><span id="ptext">خدمتي 0 من 0 خطوة</span><span dir="ltr">100$</span></div>
+      <div class="track"><i id="bar"></i></div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="مراحل الدليل">
+    <button class="tab" data-tab="start" type="button">الفكرة</button>
+    <button class="tab" data-tab="budget" type="button">الميزانية</button>
+    <button class="tab" data-tab="setup" type="button">فتح المتجر <span class="cnt" id="cnt-setup"></span></button>
+    <button class="tab" data-tab="product" type="button">المنتج <span class="cnt" id="cnt-product"></span></button>
+    <button class="tab" data-tab="traffic" type="button">الترافيك <span class="cnt" id="cnt-traffic"></span></button>
+    <button class="tab" data-tab="orders" type="button">الطلبات <span class="cnt" id="cnt-orders"></span></button>
+  </nav>
+
+  <!-- الفكرة -->
+  <section class="panel" id="s-start" hidden>
+    <h2>شنو غادي تدير</h2>
+    <p class="lead">كتفتح متجر على Shopify وكتبيع بنظام dropshipping. المورد كيجهز المنتج وكيشحنو للزبون، وأنت كتدير المتجر والتسويق. ما كتحتاج مخزون.</p>
+
+    <div class="warn">
+      <b>قبل ما تبدا</b>
+      <ul class="plain">
+        <li>الترافيك بلا إعلانات ماشي ببلاش. كتخلصو بالوقت وبالفيديوات لي كتصور.</li>
+        <li>100$ كتكفي للانطلاقة. من بعد 3 شهور، خطة Shopify كترجع للثمن العادي، فخاصك تكون عندك مبيعات قبل داك الوقت.</li>
+        <li>ما كاين حتى ضمان ديال المبيعات. بزاف ديال المنتجات ما كتباعش، وهادشي جزء من التجربة.</li>
+      </ul>
+    </div>
+
+    <h3>المسار</h3>
+    <ul class="go">
+      <li><button type="button" data-go="budget"><span>1. وزع الميزانية</span><small>5 دقايق</small></button></li>
+      <li><button type="button" data-go="setup"><span>2. حل المتجر</span><small>10 خطوات</small></button></li>
+      <li><button type="button" data-go="product"><span>3. اختار المنتج والمورد</span><small>مع حاسبة الربح</small></button></li>
+      <li><button type="button" data-go="traffic"><span>4. جيب الزبناء بالمحتوى</span><small>خطة 7 أيام</small></button></li>
+      <li><button type="button" data-go="orders"><span>5. تعامل مع أول طلب</span><small>رسائل جاهزة</small></button></li>
+    </ul>
+
+    <h3>كلمات غادي تسمعها</h3>
+    <dl>
+      <dt><bdi>Dropshipping</bdi></dt><dd>كتبيع منتج ما شاريوش مسبقاً. ملي كيطلب الزبون، كتطلبو من المورد وهو كيشحنو.</dd>
+      <dt><bdi>Niche</bdi></dt><dd>النوع ديال المنتجات أو الجمهور لي كتستهدف، بحال أدوات المطبخ ولا إكسسوارات الهاتف.</dd>
+      <dt><bdi>Theme</bdi></dt><dd>التصميم الجاهز ديال المتجر.</dd>
+      <dt><bdi>COD</bdi></dt><dd>الدفع عند الاستلام. الزبون كيخلص ملي كيوصلو الطلب.</dd>
+      <dt><bdi>Margin</bdi></dt><dd>الربح فكل بيعة من بعد ما تحيد ثمن المنتج والشحن والرسوم.</dd>
+      <dt><bdi>Conversion</bdi></dt><dd>النسبة ديال الزوار لي كيشريو من المتجر.</dd>
+      <dt><bdi>Organic</bdi></dt><dd>ترافيك جاي من محتوى طبيعي، بلا إعلان مدفوع.</dd>
+    </dl>
+
+    <h3>روابط رسمية</h3>
+    <ul class="links">
+      <li><a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">الأثمنة والخطط<small>shopify.com/pricing</small></a></li>
+      <li><a href="https://www.shopify.com/blog/how-to-start-dropshipping-with-no-money" target="_blank" rel="noopener">كيفاش تبدا dropshipping بميزانية صغيرة<small>shopify.com/blog</small></a></li>
+      <li><a href="https://www.shopify.com/blog/organic-dropshipping" target="_blank" rel="noopener">Organic dropshipping بلا إعلانات<small>shopify.com/blog</small></a></li>
+    </ul>
+  </section>
+
+  <!-- الميزانية -->
+  <section class="panel" id="s-budget" hidden>
+    <h2>وزع 100$</h2>
+    <p class="lead">بدل الأرقام حسب حالتك. المجموع كيتحسب وحدو.</p>
+
+    <div class="card" id="bcard">
+      <div class="brow"><div>Shopify، أول 3 شهور<small>3 أيام مجانية، من بعد 1$ فالشهر</small></div><input class="bin" id="b1" type="number" inputmode="decimal" min="0" step="1" value="3" data-default="3" data-save aria-label="Shopify بالدولار"></div>
+      <div class="brow"><div>دومين خاص (اختياري)<small>تقدر تبدا بعنوان myshopify.com بلا دومين</small></div><input class="bin" id="b2" type="number" inputmode="decimal" min="0" step="1" value="12" data-default="12" data-save aria-label="الدومين بالدولار"></div>
+      <div class="brow"><div>عينة من المنتج<small>طلب تجريبي باش تشوف الجودة وتصورو</small></div><input class="bin" id="b3" type="number" inputmode="decimal" min="0" step="1" value="25" data-default="25" data-save aria-label="العينة بالدولار"></div>
+      <div class="brow"><div>شحن العينة والتجارب<small>حسب البلاد والمورد</small></div><input class="bin" id="b4" type="number" inputmode="decimal" min="0" step="1" value="15" data-default="15" data-save aria-label="الشحن بالدولار"></div>
+      <div class="brow"><div>تطبيقات<small>ابدا بالمجاني، ما تشري والو فالبداية</small></div><input class="bin" id="b5" type="number" inputmode="decimal" min="0" step="1" value="0" data-default="0" data-save aria-label="التطبيقات بالدولار"></div>
+      <div class="brow"><div>احتياطي<small>استرجاع، منتج ثاني، ولا الشهر الرابع</small></div><input class="bin" id="b6" type="number" inputmode="decimal" min="0" step="1" value="45" data-default="45" data-save aria-label="الاحتياطي بالدولار"></div>
+
+      <div class="btot">
+        <span>المجموع</span>
+        <span><span class="num" id="btot">100</span> <span dir="ltr" style="color:var(--muted)">/ $100</span></span>
+      </div>
+      <div class="track"><i id="bbar"></i></div>
+      <p id="bleft" style="margin:10px 0 0;color:var(--muted);font-size:15px"></p>
+      <p style="margin:12px 0 0"><button class="btn" type="button" id="breset">رجع القيم الأصلية</button></p>
+    </div>
+
+    <div class="money">
+      <b>الشهر الرابع</b>
+      من بعد 3 شهور بـ 1$، الخطة كترجع للثمن العادي. حسب الصفحة الرسمية، Basic كتبدا من 29$ فالشهر، وكاين مصادر كتعطي 39$ فالفوترة الشهرية. شوف الثمن الحالي فـ shopify.com/pricing.
+    </div>
+    <div class="note">
+      <b>نصيحة</b>
+      ما تخلصش الخطة السنوية ولا theme مدفوع فالبداية. الأولوية هي تعرف واش المنتج كيتباع.
+    </div>
+  </section>
+
+  <!-- فتح المتجر -->
+  <section class="panel" id="s-setup" hidden>
+    <h2>حل المتجر</h2>
+    <p class="lead">دير الخطوات بالترتيب. ضغط على أي خطوة باش تعلّمها كمكتملة.</p>
+    <ol class="steps">
+      <li><label class="item"><input class="chk" id="c-s1" type="checkbox"><span><span class="t">سجل فـ shopify.com</span><span class="d">دخل الإيميل وكلمة السر وسمية المتجر. التجربة المجانية ديال 3 أيام، وما كتحتاجش بطاقة.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-s2" type="checkbox"><span><span class="t">اختار theme مجاني</span><span class="d">من Online Store ثم Themes. ابدا بـ Dawn وهو مجاني. ما تشري حتى theme دابا.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-s3" type="checkbox"><span><span class="t">كمل معلومات المتجر</span><span class="d">من Settings ثم Store details. الاسم، العنوان، والعملة. تأكد من العملة قبل ما تحط الأثمنة.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-s4" type="checkbox"><span><span class="t">زيد المنتج الأول</span><span class="d">من Products ثم Add product. عنوان واضح، 4 تصاور على الأقل، وصف كيشرح الفايدة، والثمن.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-s5" type="checkbox"><span><span class="t">ضبط طريقة الدفع</span><span class="d">من Settings ثم Payments. Shopify Payments ماشي متوفر فكل البلدان، فشوف واش كيدعم بلادك. إلا ما دعمهاش، كاين PayPal وطرق الدفع اليدوية بحال الدفع عند الاستلام.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-s6" type="checkbox"><span><span class="t">ضبط الشحن</span><span class="d">من Settings ثم Shipping and delivery. حدد المناطق، الثمن، والمدة.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-s7" type="checkbox"><span><span class="t">دير السياسات والصفحات</span><span class="d">من Settings ثم Policies، Shopify كيعاونك تولد نموذج للاسترجاع والخصوصية والشحن. زيد صفحة Contact وصفحة About.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-s8" type="checkbox"><span><span class="t">جرب طلب تجريبي</span><span class="d">دير طلب بنفسك وتبع المسار بحال الزبون، من الدفع حتى الإيميل.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-s9" type="checkbox"><span><span class="t">اختار خطة وحيد كلمة السر</span><span class="d">حتى تختار خطة، المتجر كيبقى محمي بكلمة سر. من Online Store ثم Preferences حيدها باش الناس يشوفو المتجر.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-s10" type="checkbox"><span><span class="t">ربط دومين (اختياري)</span><span class="d">من Settings ثم Domains. إلا ما بغيتيش تخلص دابا، خدم بعنوان myshopify.com.</span></span></label></li>
+    </ol>
+  </section>
+
+  <!-- المنتج -->
+  <section class="panel" id="s-product" hidden>
+    <h2>المنتج والمورد</h2>
+    <p class="lead">منتج واحد مزيان كيفيك على 20 منتج عشوائي.</p>
+
+    <h3>شنو كيدير المنتج مزيان</h3>
+    <ul class="checks">
+      <li><label class="item"><input class="chk" id="c-p1" type="checkbox"><span><span class="t">كيحل مشكل واضح</span><span class="d">الزبون كيفهم الفايدة فثانية وحدة.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-p2" type="checkbox"><span><span class="t">كيبان مزيان فالفيديو</span><span class="d">تقدر تورّي كيفاش كيخدم فـ 15 ثانية.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-p3" type="checkbox"><span><span class="t">ثمن البيع بين 15$ و40$ تقريباً</span><span class="d">ثمن كيشريو الناس بسهولة وكيخلي ليك هامش.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-p4" type="checkbox"><span><span class="t">خفيف وما كيتكسرش</span><span class="d">الشحن كيكون أرخص والمشاكل أقل.</span></span></label></li>
+    </ul>
+
+    <h3>المورد</h3>
+    <p>من Shopify App Store تقدر تلقى تطبيقات dropshipping بحال DSers وCJ Dropshipping وSpocket وZendrop. قارن الأثمنة والمزايا ديالهم قبل ما تختار.</p>
+    <ul class="checks">
+      <li><label class="item"><input class="chk" id="c-p5" type="checkbox"><span><span class="t">قارنت 2 موردين على الأقل</span><span class="d">شوف التقييمات، مدة الشحن لبلادك، وسياسة الاسترجاع.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-p6" type="checkbox"><span><span class="t">طلبت عينة</span><span class="d">شوف الجودة بعينك وصورها بنفسك. هادي هي أحسن صورة للمحتوى.</span></span></label></li>
+    </ul>
+
+    <h3>حاسبة الربح</h3>
+    <div class="card">
+      <div class="fields">
+        <label><span>ثمن البيع $</span><input id="p-price" type="number" inputmode="decimal" min="0" step="0.5" value="29" data-save></label>
+        <label><span>ثمن المورد $</span><input id="p-cost" type="number" inputmode="decimal" min="0" step="0.5" value="9" data-save></label>
+        <label><span>الشحن $</span><input id="p-ship" type="number" inputmode="decimal" min="0" step="0.5" value="5" data-save></label>
+        <label><span>رسوم الدفع %</span><input id="p-pct" type="number" inputmode="decimal" min="0" step="0.1" value="2.9" data-save></label>
+        <label><span>اشتراك Shopify $</span><input id="p-plan" type="number" inputmode="decimal" min="0" step="1" value="29" data-save></label>
+      </div>
+      <div class="tiles">
+        <div class="tile" id="t-profit"><small>ربح كل بيعة</small><span class="num" id="o-profit">0</span></div>
+        <div class="tile"><small>الهامش</small><span class="num" id="o-margin">0</span></div>
+        <div class="tile"><small>بيعات لتغطية الاشتراك</small><span class="num" id="o-be">0</span></div>
+      </div>
+      <p id="o-note" style="margin:12px 0 0;color:var(--muted);font-size:15px"></p>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:13px">الحساب كيزيد 0.30$ ثابتة على كل عملية بالبطاقة، حسب الثمن الرسمي ديال Shopify Payments. الرسوم كتختلف إلا استعملتي طريقة دفع أخرى.</p>
+    </div>
+
+    <ul class="checks">
+      <li><label class="item"><input class="chk" id="c-p7" type="checkbox"><span><span class="t">دخلت الأرقام الحقيقية والربح إيجابي</span><span class="d">إلا كان الربح ضعيف، بدل المنتج ولا الثمن.</span></span></label></li>
+    </ul>
+  </section>
+
+  <!-- الترافيك -->
+  <section class="panel" id="s-traffic" hidden>
+    <h2>زبناء بلا إعلانات</h2>
+    <p class="lead">القاعدة، منتج واحد وبزاف ديال الفيديوات القصيرة بزوايا مختلفة. شوف أي فيديو تحرك، وعاودو.</p>
+
+    <h3>خطة 7 أيام</h3>
+    <ol class="steps">
+      <li><label class="item"><input class="chk" id="c-t1" type="checkbox"><span><span class="t">جهز الحساب</span><span class="d">حساب خاص بالمتجر على TikTok، وbio فيه رابط المتجر وجملة واحدة كتشرح شنو كتبيع.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-t2" type="checkbox"><span><span class="t">فيديو المشكل</span><span class="d">بدا بالمشكل لي كيعاني منو الزبون، من بعد ورّي المنتج.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-t3" type="checkbox"><span><span class="t">فيديو التجربة</span><span class="d">ورّي المنتج كيخدم فـ 15 ثانية بلا كلام زايد.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-t4" type="checkbox"><span><span class="t">فيديو قبل وبعد</span><span class="d">الفرق بين الحالة قبل المنتج وبعدو.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-t5" type="checkbox"><span><span class="t">جاوب على التعليقات</span><span class="d">كل سؤال فالتعليقات هو فكرة فيديو جديد.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-t6" type="checkbox"><span><span class="t">انشر نفس الفيديوات على Reels وShorts</span><span class="d">نفس المحتوى، منصات أكثر.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-t7" type="checkbox"><span><span class="t">شوف شنو تحرك وعاودو</span><span class="d">الفيديو لي دار أحسن مشاهدات، صاوب منو 3 نسخ بزوايا مختلفة.</span></span></label></li>
+    </ol>
+
+    <div class="note">
+      <b>TikTok Shop</b>
+      التبيع مباشرة داخل TikTok ماشي متوفر فكل البلدان. إلا ما كانش عندك، خلي الرابط فالـ bio.
+    </div>
+    <div class="note">
+      <b>ترافيك إضافي</b>
+      Pinterest، مقالات فالمدونة ديال المتجر باش تبان فـ Google، والمجموعات والمجتمعات لي كتقبل هاد النوع من المنتجات. احترم قوانين كل منصة.
+    </div>
+  </section>
+
+  <!-- الطلبات -->
+  <section class="panel" id="s-orders" hidden>
+    <h2>أول طلب</h2>
+    <p class="lead">ملي كيجي الطلب الأول، السرعة والوضوح كيعطيو الثقة.</p>
+    <ol class="steps">
+      <li><label class="item"><input class="chk" id="c-o1" type="checkbox"><span><span class="t">تأكد من الطلب</span><span class="d">شوف الاسم، العنوان، ورقم التيليفون. فالدفع عند الاستلام، أكد مع الزبون قبل الشحن.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-o2" type="checkbox"><span><span class="t">دير الطلب عند المورد</span><span class="d">دخل معلومات الزبون واختار نفس المواصفات.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-o3" type="checkbox"><span><span class="t">صيفط رقم التتبع</span><span class="d">فالإيميل ولا الواتساب، ملي المورد كيعطيك إياه.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-o4" type="checkbox"><span><span class="t">سجل الربح</span><span class="d">كل بيعة، ثمن المنتج، الشحن، والرسوم. جدول بسيط يكفي.</span></span></label></li>
+      <li><label class="item"><input class="chk" id="c-o5" type="checkbox"><span><span class="t">طلب رأي الزبون</span><span class="d">من بعد ما يوصلو الطلب، طلب منو تقييم ولا فيديو قصير.</span></span></label></li>
+    </ol>
+
+    <h3>رسائل جاهزة</h3>
+    <div class="card">
+      <p style="font-weight:600;margin-bottom:8px">تأكيد الطلب</p>
+      <pre class="msg" id="m1">سلام [الاسم]، هادي [اسم المتجر]. توصلنا بطلبك ديال [المنتج]. عافاك أكد لينا العنوان ورقم التيليفون باش نشحنوه ليك. المدة المتوقعة [عدد الأيام] أيام.</pre>
+      <button class="btn primary" type="button" data-copy="m1">نسخ</button>
+    </div>
+    <div class="card">
+      <p style="font-weight:600;margin-bottom:8px">رقم التتبع</p>
+      <pre class="msg" id="m2">سلام [الاسم]، طلبك تشحن. رقم التتبع ديالك [الرقم]. إلا عندك شي سؤال أنا هنا.</pre>
+      <button class="btn primary" type="button" data-copy="m2">نسخ</button>
+    </div>
+
+    <h3>أخطاء كتوقع بزاف</h3>
+    <ul class="plain">
+      <li>شراء theme وتطبيقات مدفوعة قبل أول بيعة.</li>
+      <li>إضافة 30 منتج بدل ما تركز على واحد.</li>
+      <li>الاعتماد على صور المورد بلا عينة حقيقية.</li>
+      <li>تحديد الثمن بلا حساب الرسوم والشحن.</li>
+      <li>التوقف بعد 3 فيديوات. المحتوى كيتطلب عدد كبير من المحاولات.</li>
+    </ul>
+  </section>
+
+  <p class="foot">الأثمنة والعروض ديال Shopify كتتبدل. تحقق منها فـ shopify.com/pricing قبل ما تخلص. المعلومات تشيكات فـ دجنبر 2026.</p>
+</div>
+
+<script>
+(function(){
+  var KEY='shopify-guide-v1', st={c:{},v:{}};
+  try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){st.c=o.c||{};st.v=o.v||{};}}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  function $(s,r){return (r||document).querySelector(s);}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function num(id){var v=parseFloat($('#'+id).value);return isFinite(v)&&v>=0?v:0;}
+  function r2(n){return Math.round(n*100)/100;}
+
+  var ids=['start','budget','setup','product','traffic','orders'];
+  var tabs=$$('.tab'), panels=$$('.panel');
+
+  function counts(){
+    var all=$$('.chk'), done=all.filter(function(c){return c.checked;}).length;
+    $('#ptext').textContent='خدمتي '+done+' من '+all.length+' خطوة';
+    $('#bar').style.width=(all.length?done/all.length*100:0)+'%';
+    ids.forEach(function(id){
+      var el=$('#cnt-'+id); if(!el) return;
+      var l=$$('.chk',$('#s-'+id)), d=l.filter(function(c){return c.checked;}).length;
+      el.textContent=d+'/'+l.length;
+    });
+  }
+  $$('.chk').forEach(function(c){
+    if(st.c[c.id]) c.checked=true;
+    c.addEventListener('change',function(){st.c[c.id]=c.checked?1:0;save();counts();});
+  });
+
+  $$('input[data-save]').forEach(function(i){
+    if(st.v[i.id]!==undefined) i.value=st.v[i.id];
+    i.addEventListener('input',function(){st.v[i.id]=i.value;save();budget();profit();});
+  });
+
+  function show(id,scroll){
+    if(ids.indexOf(id)<0) id='start';
+    panels.forEach(function(p){p.hidden=(p.id!=='s-'+id);});
+    tabs.forEach(function(t){
+      var on=t.getAttribute('data-tab')===id;
+      if(on){t.setAttribute('aria-current','true');}else{t.removeAttribute('aria-current');}
+      if(on&&t.scrollIntoView){try{t.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}
+    });
+    if(scroll){
+      var h=$('#hero'), y=h.offsetTop+h.offsetHeight;
+      if(window.scrollY>y) window.scrollTo(0,y);
+    }
+  }
+  function go(id){
+    show(id,true);
+    try{location.hash=id;}catch(e){}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){go(t.getAttribute('data-tab'));});});
+  $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'));});});
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1),false);});
+
+  function budget(){
+    var t=0;
+    $$('.bin').forEach(function(i){var v=parseFloat(i.value);if(!isFinite(v)||v<0)v=0;t+=v;});
+    t=r2(t);
+    var left=r2(100-t);
+    $('#btot').textContent=t;
+    $('#bbar').style.width=Math.min(100,t)+'%';
+    $('#bcard').classList.toggle('over',t>100);
+    $('#bleft').textContent=left>=0?('باقي ليك '+left+'$ من الميزانية.'):('زدتي على الميزانية بـ '+Math.abs(left)+'$.');
+  }
+  $('#breset').addEventListener('click',function(){
+    $$('.bin').forEach(function(i){i.value=i.getAttribute('data-default');delete st.v[i.id];});
+    save();budget();
+  });
+
+  function profit(){
+    var price=num('p-price'),cost=num('p-cost'),ship=num('p-ship'),pct=num('p-pct'),plan=num('p-plan');
+    var fee=price*pct/100+0.30, pr=r2(price-cost-ship-fee), margin=price>0?Math.round(pr/price*100):0;
+    $('#o-profit').textContent='$'+pr;
+    $('#o-margin').textContent=margin+'%';
+    $('#t-profit').classList.toggle('neg',pr<=0);
+    var be=pr>0?Math.ceil(plan/pr):null;
+    $('#o-be').textContent=be===null?'-':be;
+    $('#o-note').textContent=pr<=0
+      ?'الربح سلبي أو صفر. بدل ثمن البيع ولا المورد قبل ما تكمل.'
+      :('كل بيعة كتربح ليك '+pr+'$ بعد الرسوم. خاصك '+be+' بيعات فالشهر باش تغطي الاشتراك.');
+  }
+
+  $$('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=$('#'+b.getAttribute('data-copy')), txt=el.textContent, orig=b.textContent;
+      function done(){b.textContent='تنسخ';setTimeout(function(){b.textContent=orig;},1500);}
+      function sel(){
+        try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}
+        b.textContent='النص محدد، نسخو يدوياً';setTimeout(function(){b.textContent=orig;},2500);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,sel);
+      }else{sel();}
+    });
+  });
+
+  show(location.hash.slice(1),false);
+  counts();budget();profit();
+})();
+</script>
+
+</body>
+</html>
